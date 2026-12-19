@@ -1,148 +1,58 @@
-# 🤖 DIO Agent
+# Agente de avaliação de rede local
 
-> Seu mentor com Inteligência Artificial para aprender mais e melhor na [DIO](https://dio.me).
+Agente de IA para ajudar a inventariar e avaliar, com cautela, dispositivos próprios em uma rede doméstica ou local. O projeto deriva do DIO Agent, mas foi adaptado para orientar auditorias de rede e explicar os resultados de forma didática.
 
-O **DIO Agent** é um agente de IA que acompanha você na sua jornada de estudos. Ele conhece as experiências da DIO (Bootcamps, Formações, Cursos, Desafios e muito mais) e ajuda você a estudar, praticar e planejar a sua carreira.
+O agente pode orientar uma descoberta leve com o Nmap instalado localmente no Linux, se o harness oferecer terminal e a pessoa aprovar a operação. Também pode interpretar resultados que você coletar por conta própria. Não é um scanner automático nem garante que todos os dispositivos ou vulnerabilidades serão encontrados.
 
-Você não precisa saber programar nem instalar nada complicado. Em **3 passos**, o seu mentor está pronto para usar.
+## O que ele faz
 
----
+- Ajuda a definir o escopo autorizado, como a sub-rede ou uma lista de IPs, a janela da auditoria e os dispositivos que devem ser excluídos.
+- Orienta a descoberta de hosts e a sondagem leve de serviços, dentro do escopo confirmado.
+- Explica os resultados, distinguindo serviços expostos, vulnerabilidades confirmadas e hipóteses.
+- Organiza achados por ativo, evidência, status, impacto, probabilidade, prioridade, mitigação e limites do teste.
+- Recomenda conferir atualizações e instruções nos canais oficiais dos fabricantes, sem atualizar dispositivos automaticamente.
 
-## ✨ Três palavras para começar
+A análise de código, configuração de software e arquitetura continua separada na skill [`analise-de-vulnerabilidades`](skills/analise-de-vulnerabilidades/SKILL.MD). A auditoria de dispositivos e redes usa [`local-network-audit`](skills/local-network-audit/SKILL.md).
 
-- 🧠 **Agente de IA:** um chatbot responde perguntas. Um *agente* vai além: lê, planeja e executa passos para ajudar você a alcançar um objetivo. É a diferença entre alguém que explica o caminho e alguém que caminha junto com você.
-- 🖥️ **Harness:** é o programa onde o agente roda. O agente é o mentor, e o harness é a sala onde vocês se encontram. O mesmo mentor atende em salas diferentes, por isso o DIO Agent funciona em vários harnesses.
-- 🧩 **Skill:** é uma habilidade do agente, descrita em um guia passo a passo. Você não precisa chamar a skill: o agente percebe o que você precisa e usa a certa sozinho.
+## Como usar
 
-Esses e outros termos estão no [Glossário](docs/glossary.md).
+1. Instale ou abra um harness de agente de IA que leia `AGENTS.md`. Para executar o Nmap pelo agente, o harness também precisa oferecer terminal. A compatibilidade depende do harness; se ele não tiver terminal, você ainda pode pedir orientação para coletar os dados manualmente e compartilhar resultados para interpretação.
+2. Clone este repositório e abra a pasta do projeto no harness:
 
----
+   ```bash
+   git clone https://github.com/edsonmendz/Agente-Inteligente-para-Ciberseguran-a-e-An-lise-de-Vulnerabilidades.git
+   ```
 
-## 🚀 Comece em 3 passos
+3. Confira se o Nmap está instalado no Linux. O agente não o instala automaticamente.
+4. Inicie a conversa explicando que deseja inventariar sua rede. Por exemplo:
 
-### 1️⃣ Instale um harness
+   ```text
+   Quero inventariar os dispositivos da minha rede doméstica. Estou no Linux.
+   Oriente o processo com segurança e peça as informações de escopo que faltarem.
+   ```
 
-Recomendamos o **Google Antigravity**, que tem limites de uso generosos para quem está começando. Mas qualquer harness da lista funciona: escolha um e siga a instalação da documentação oficial dele.
+5. Responda às perguntas sobre propriedade/autorização, intervalo autorizado, dispositivos excluídos e janela. Antes de qualquer comando, o agente deve explicar o que será sondado e aguardar sua aprovação.
+6. Revise a saída com o agente. Uma porta aberta ou um banner de versão, isoladamente, não confirma uma vulnerabilidade.
 
-| Harness | Documentação oficial |
-|---------|----------------------|
-| Google Antigravity (recomendado) | https://antigravity.google/docs |
-| Claude Code | https://code.claude.com/docs |
-| Codex | https://developers.openai.com/codex |
-| OpenCode | https://opencode.ai/docs |
-| Hermes | https://hermes-agent.nousresearch.com/docs |
+Não use um CIDR de exemplo sem confirmar que ele corresponde à sua rede. Se não souber o intervalo, peça orientação para identificá-lo no Linux antes de iniciar qualquer varredura.
 
-### 2️⃣ Baixe o DIO Agent e abra no harness
+## Consentimento e limites
 
-Baixe este repositório do jeito mais simples para você:
+- Audite somente redes e aparelhos próprios ou para os quais você tenha autorização explícita. Nunca faça varredura da Internet nem amplie o escopo com base em hosts descobertos.
+- A autorização geral da rede cobre apenas descoberta e sondagens leves. Um teste potencialmente disruptivo exige aprovação separada para um único dispositivo e método, explicação do risco, plano de backup/recuperação e critério de interrupção. Isso inclui o roteador.
+- Interrompa se houver degradação, perda de acesso, mudança de escopo ou resultado inesperado. Não faça brute force, negação de serviço, exploração por padrão, captura de tráfego de terceiros, alteração de configuração ou atualização automática.
+- Hosts podem não responder, e uma varredura limitada pode deixar serviços de fora. O resultado não é uma garantia de segurança.
+- Versões detectadas em banners não devem ser tratadas como firmware confirmado. Associe CVEs somente quando modelo e versão exatos forem verificados em fonte confiável.
+- O agente só executa ferramentas se o harness oferecer terminal e a pessoa aprovar a operação. Sem terminal ou Nmap, use coleta manual.
 
-- **Com Git:** no terminal, rode `git clone https://github.com/digitalinnovationone/dio-agent.git`
-- **Sem Git:** no topo desta página, clique no botão verde **Code**, depois em **Download ZIP**, e extraia a pasta.
+## Privacidade dos relatórios
 
-Depois, abra no harness a pasta do projeto, a que tem o arquivo `AGENTS.md` (pelo Git, ela se chama `dio-agent`; pelo .zip, `dio-agent-main`). O harness lê esse arquivo sozinho, e o agente já sabe quem é: o seu mentor de estudos da DIO.
+Guarde resultados reais fora do repositório, em diretório privado no Linux, como `~/relatorios-seguranca-local/`, com permissões restritas. Evite salvar senhas, tokens ou dumps desnecessários. Não publique IPs, MACs, seriais, nomes de dispositivos ou topologia reais; anonimize-os ou substitua-os por exemplos fictícios antes de compartilhar.
 
-### 3️⃣ Converse
+## Arquivos principais
 
-Fale naturalmente, com as suas palavras. Nas primeiras vezes, vale usar um dos [modelos de prompt](#-modelos-de-prompt) abaixo: quanto mais contexto você dá, melhor o agente ajuda.
-
----
-
-## 🧩 As skills do agente
-
-| Skill | Para que serve | Experimente pedir |
-|-------|----------------|-------------------|
-| [Plano de estudos](skills/study-plan/SKILL.md) | Organiza o que estudar, em que ordem e em quanto tempo | "Quero concluir este Bootcamp em 2 meses, me ajuda?" |
-| [Destravar desafio](skills/unblock-challenge/SKILL.md) | Conduz você até a solução de um desafio, sem dar a resposta pronta | "Travei nesse desafio, me ajuda?" |
-| [Explicar conceito](skills/explain-concept/SKILL.md) | Explica conceitos de forma simples, com analogias e exemplos | "Não entendi o que é uma API." |
-| [Pesquisa na web](skills/web-search/SKILL.md) | Responde dúvidas atuais (versões, lançamentos, mercado) com fontes citadas | "Qual a versão estável do Node hoje?" |
-| [Revisão de portfólio](skills/portfolio-review/SKILL.md) | Dá feedback sobre o seu portfólio e GitHub antes de buscar vagas | "O que falta no meu GitHub para uma vaga júnior?" |
-| [Caminho AI Builder](skills/ai-builder-path/SKILL.md) | Ajuda você a escolher o próximo passo na Carreira AI Builder | "Qual Formação AI Builder combina comigo?" |
-| [Análise de vulnerabilidades](skills/analise-de-vulnerabilidades/SKILL.MD) | Ajuda a entender riscos em código e aprender correções seguras | "Analise este código e me explique os riscos." |
-| [Auditoria de rede local](skills/local-network-audit/SKILL.md) | Orienta inventário e avaliação segura de dispositivos próprios em rede local | "Quero avaliar os dispositivos da minha rede doméstica." |
-
-A pesquisa na web usa a busca do seu harness. Se ele não tiver busca própria, veja [como conectar o You.com](docs/youcom-mcp.md), que tem uma opção gratuita.
-
-### Auditoria de rede local
-
-A skill `local-network-audit` orienta uma auditoria manual e pontual de dispositivos próprios. A execução usa o Nmap instalado localmente no Linux e depende de um harness compatível com terminal; o agente explica a operação e só executa quando a pessoa aprova. Sem terminal ou Nmap, orienta a coleta manual e interpreta resultados. Antes de qualquer descoberta, exige autorização explícita para a rede, alvos e janela. A autorização geral cobre somente descoberta e sondagens leves; cada teste potencialmente disruptivo requer aprovação específica por dispositivo, método, risco e plano de recuperação, inclusive no roteador. A melhoria escolhida nesta etapa é padronizar o relatório por achado, com evidências, status, risco contextual, prioridade, mitigação e limites do teste. Relatórios reais ficam fora do repositório, em diretório privado; exemplos públicos devem ser fictícios ou anonimizados.
-
----
-
-## 📝 Modelos de prompt
-
-Copie, preencha o que está entre colchetes e envie. Não precisa de formato perfeito: o agente pede mais detalhes se precisar.
-
-**🗺️ Plano de estudos**
-
-```
-Quero montar um plano de estudos.
-- Meu objetivo: [ex: ser dev back-end, concluir um Bootcamp]
-- O que quero fazer na DIO: [link ou nome do Bootcamp, Formação, Aceleração ou Carreira]
-- O que já tenho: [um plano de ação ou de estudos, se tiver]
-- Meu nível hoje: [iniciante, intermediário, avançado]
-- Tempo disponível: [ex: 1 hora por dia, de segunda a sexta]
-```
-
-**🔓 Destravar desafio**
-
-```
-Estou travado em um Desafio de [Código, Projeto ou Criativo] da DIO.
-- O que o desafio pede: [cole o enunciado ou, no Desafio de Projeto, o link do repositório do desafio]
-- Onde eu travei: [explique o ponto da dificuldade]
-- Meu código ou repositório: [cole o código ou o link, se tiver]
-Me ajuda a destravar sem dar a resposta pronta.
-```
-
-**💡 Explicar conceito**
-
-```
-Me explica o conceito de [ex: API, laço de repetição, herança].
-- Meu nível: [nunca vi, já ouvi falar, quero aprofundar]
-```
-
-**🧭 Caminho AI Builder**
-
-```
-Quero escolher meu próximo passo na Carreira AI Builder.
-- O que quero construir com IA: [ex: um produto para o meu negócio, um software, agentes que automatizam processos, ainda não sei]
-- Minha experiência com programação: [nenhuma, o básico, trabalho com desenvolvimento]
-- Meu objetivo: [ex: mudar de carreira, tirar uma ideia do papel]
-```
-
----
-
-## 🔄 Mantenha o DIO Agent atualizado
-
-O DIO Agent evolui com o tempo. Se você usou Git, rode `git pull` no terminal, dentro da pasta (ou peça para o próprio agente rodar). Se baixou o .zip, baixe de novo.
-
----
-
-## 🗂️ Estrutura do repositório
-
-```
-dio-agent/
-├── README.md                Este guia
-├── AGENTS.md                Definição do agente (lida pelo harness)
-├── CLAUDE.md                Atalho para o Claude Code
-├── agent/
-│   ├── persona.md           A personalidade e o tom do agente
-│   └── knowledge/           Conhecimento de DIO e fundamentos de segurança
-├── skills/                  Uma pasta por skill, cada uma com o seu SKILL.md
-└── docs/
-    ├── glossary.md          Glossário de termos
-    └── youcom-mcp.md        Como conectar a busca do You.com
-```
-
----
-
-## 🤝 Contribua
-
-Tem uma ideia de skill? Veja [como criar uma skill](skills/README.md) e abra um pull request.
-
----
-
-## 💬 Sobre este projeto
-
-O DIO Agent foi criado para acompanhar você nos Bootcamps e Formações da DIO. A ideia é simples: aprender na era da IA fica mais fácil quando você tem um mentor disponível a qualquer hora.
-
-Bons estudos, e vem com a gente. 🚀
+- `AGENTS.md`: instruções que orientam o agente e indicam quando usar cada skill.
+- `agent/persona.md`: tom e princípios de atuação.
+- `agent/knowledge/network-security-basics.md`: fundamentos sobre exposição, risco, IoT e atualizações.
+- `skills/local-network-audit/SKILL.md`: processo de auditoria de rede local.
+- `skills/analise-de-vulnerabilidades/SKILL.MD`: análise de código, configuração e arquitetura.
