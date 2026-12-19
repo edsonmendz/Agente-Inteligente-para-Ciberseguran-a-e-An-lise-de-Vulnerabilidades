@@ -57,8 +57,14 @@ Fale naturalmente, com as suas palavras. Nas primeiras vezes, vale usar um dos [
 | [Pesquisa na web](skills/web-search/SKILL.md) | Responde dúvidas atuais (versões, lançamentos, mercado) com fontes citadas | "Qual a versão estável do Node hoje?" |
 | [Revisão de portfólio](skills/portfolio-review/SKILL.md) | Dá feedback sobre o seu portfólio e GitHub antes de buscar vagas | "O que falta no meu GitHub para uma vaga júnior?" |
 | [Caminho AI Builder](skills/ai-builder-path/SKILL.md) | Ajuda você a escolher o próximo passo na Carreira AI Builder | "Qual Formação AI Builder combina comigo?" |
+| [Análise de vulnerabilidades](skills/analise-de-vulnerabilidades/SKILL.MD) | Ajuda a entender riscos em código e aprender correções seguras | "Analise este código e me explique os riscos." |
+| [Auditoria de rede local](skills/local-network-audit/SKILL.md) | Orienta inventário e avaliação segura de dispositivos próprios em rede local | "Quero avaliar os dispositivos da minha rede doméstica." |
 
 A pesquisa na web usa a busca do seu harness. Se ele não tiver busca própria, veja [como conectar o You.com](docs/youcom-mcp.md), que tem uma opção gratuita.
+
+### Auditoria de rede local
+
+A skill `local-network-audit` orienta uma auditoria manual e pontual de dispositivos próprios. A execução usa o Nmap instalado localmente no Linux e depende de um harness compatível com terminal; o agente explica a operação e só executa quando a pessoa aprova. Sem terminal ou Nmap, orienta a coleta manual e interpreta resultados. Antes de qualquer descoberta, exige autorização explícita para a rede, alvos e janela. A autorização geral cobre somente descoberta e sondagens leves; cada teste potencialmente disruptivo requer aprovação específica por dispositivo, método, risco e plano de recuperação, inclusive no roteador. A melhoria escolhida nesta etapa é padronizar o relatório por achado, com evidências, status, risco contextual, prioridade, mitigação e limites do teste. Relatórios reais ficam fora do repositório, em diretório privado; exemplos públicos devem ser fictícios ou anonimizados.
 
 ---
 
@@ -120,7 +126,7 @@ dio-agent/
 ├── CLAUDE.md                Atalho para o Claude Code
 ├── agent/
 │   ├── persona.md           A personalidade e o tom do agente
-│   └── knowledge/           O que o agente sabe sobre a DIO
+│   └── knowledge/           Conhecimento de DIO e fundamentos de segurança
 ├── skills/                  Uma pasta por skill, cada uma com o seu SKILL.md
 └── docs/
     ├── glossary.md          Glossário de termos
